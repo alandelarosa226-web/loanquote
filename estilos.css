@@ -1,0 +1,5 @@
+body { background: #eef2f6; }
+h5 { color: #14532d; }
+.card { border-left: 4px solid #14532d; }
+#cotizacion { background: #fff; border: 2px solid #14532d; border-radius: 6px; padding: 1.5rem; }
+.table th, .table td { white-space: nowrap; font-size: .85rem; }

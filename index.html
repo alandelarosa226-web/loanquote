@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoanQuote</title>
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="container py-4">
+<h1 class="mb-4">LoanQuote</h1>
+<form id="frm" novalidate>
+
+<!-- 1. Entidad financiera -->
+<section class="card card-body mb-3"><h5 class="mb-3">1. Datos de la entidad financiera</h5><div class="row g-3">
+<div class="col-md-4"><label class="form-label">Nombre de la entidad *</label><input id="eNombre" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">RNC o identificación *</label><input id="eRnc" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Teléfono *</label><input id="eTel" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Correo electrónico *</label><input id="eCorreo" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Dirección *</label><input id="eDir" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">URL del logo</label><input id="eLogo" class="form-control"><div class="invalid-feedback"></div></div>
+</div></section>
+
+<!-- 2. Solicitante -->
+<section class="card card-body mb-3"><h5 class="mb-3">2. Datos del solicitante</h5><div class="row g-3">
+<div class="col-md-4"><label class="form-label">Nombre del solicitante *</label><input id="sNombre" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Identificación *</label><input id="sId" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Teléfono *</label><input id="sTel" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Correo electrónico *</label><input id="sCorreo" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Dirección *</label><input id="sDir" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Ingreso mensual *</label><input id="sIngreso" type="number" step="any" class="form-control"><div class="invalid-feedback"></div></div>
+</div></section>
+
+<!-- 3. Datos generales del préstamo -->
+<section class="card card-body mb-3"><h5 class="mb-3">3. Datos generales del préstamo</h5><div class="row g-3">
+<div class="col-md-4"><label class="form-label">Tipo de préstamo *</label><select id="tipo" class="form-select"><option>Préstamo personal</option><option>Préstamo de vehículo</option><option>Préstamo hipotecario</option><option>Préstamo comercial</option><option>Préstamo educativo</option></select></div>
+<div class="col-md-4"><label class="form-label">Número de cotización *</label><input id="numero" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Estado *</label><select id="estado" class="form-select"><option>Pendiente</option><option>Aprobada</option><option>Rechazada</option><option>Vencida</option></select></div>
+<div class="col-md-4"><label class="form-label">Fecha de cotización *</label><input id="fCot" type="date" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Fecha de vencimiento *</label><input id="fVen" type="date" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Moneda *</label><select id="moneda" class="form-select"><option>DOP</option><option>USD</option><option>EUR</option></select></div>
+</div></section>
+
+<!-- 4. Condiciones financieras -->
+<section class="card card-body mb-3"><h5 class="mb-3">4. Condiciones financieras</h5><div class="row g-3">
+<div class="col-md-4"><label class="form-label">Monto solicitado *</label><input id="monto" type="number" step="any" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Pago inicial</label><input id="inicial" type="number" step="any" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-4"><label class="form-label">Monto financiado (calculado)</label><input id="financiado" class="form-control" value="0.00" readonly></div>
+<div class="col-md-3"><label class="form-label">Tasa de interés anual (%) *</label><input id="tasa" type="number" step="any" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-3"><label class="form-label">Plazo en meses *</label><input id="plazo" type="number" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-3"><label class="form-label">Fecha del primer pago *</label><input id="fPrimer" type="date" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-3"><label class="form-label">Tipo de amortización *</label><select id="amort" class="form-select"><option value="fija" selected>Cuota fija</option><option value="capital">Capital fijo</option></select></div>
+</div></section>
+
+<!-- 5. Cargos adicionales y seguro -->
+<section class="card card-body mb-3"><h5 class="mb-3">5. Cargos adicionales y seguro</h5><div class="row g-3">
+<div class="col-md-3 d-flex align-items-end"><div class="form-check"><input id="seguroChk" type="checkbox" class="form-check-input"><label class="form-check-label" for="seguroChk">Aplicar seguro</label></div></div>
+<div class="col-md-3"><label class="form-label">Seguro mensual (%)</label><input id="seguroPct" type="number" step="any" class="form-control" disabled><div class="invalid-feedback"></div></div>
+<div class="col-md-3"><label class="form-label">Comisión administrativa</label><input id="comision" type="number" step="any" class="form-control"><div class="invalid-feedback"></div></div>
+<div class="col-md-3"><label class="form-label">Forma de aplicar comisión *</label><select id="formaCom" class="form-select"><option value="sumar">Sumar al monto financiado</option><option value="inicial" selected>Cobrar como cargo inicial</option></select></div>
+</div></section>
+
+<!-- 6. Pagos extraordinarios (filas generadas con jQuery) -->
+<section class="card card-body mb-3"><h5 class="mb-3">6. Pagos extraordinarios</h5>
+<div id="extras"></div>
+<div><button type="button" id="btnAgregar" class="btn btn-outline-success">Agregar pago extraordinario</button></div></section>
+
+<!-- 7. Resumen (generado con jQuery) -->
+<section class="card card-body mb-3"><h5 class="mb-3">7. Resumen de cálculos</h5><div id="resumen" class="row"></div></section>
+
+<!-- 8. Tabla de amortización (generada con jQuery) -->
+<section class="card card-body mb-3"><h5 class="mb-3">8. Tabla de amortización</h5><div class="table-responsive"><table id="tabla" class="table table-sm table-striped"></table></div></section>
+
+<button type="button" id="btnGenerar" class="btn btn-success btn-lg mb-4">Generar cotización</button>
+</form>
+
+<!-- 9. Cotización generada -->
+<section id="secCot" class="d-none"><h2 class="mb-3">Cotización generada</h2><div id="cotizacion"></div></section>
+</div>
+<script src="js/jquery.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
